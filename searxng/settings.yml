@@ -1,0 +1,21 @@
+use_default_settings:
+  engines:
+    keep_only:
+      - google
+
+general:
+  debug: true
+
+server:
+  secret_key: "110cb0be125b714901127b627339964f1a5ac013be1411b04c084c4965728537"
+  limiter: false
+  image_proxy: true
+
+search:
+  formats:
+    - html
+    - json
+
+engines:
+  - name: google
+    disabled: false

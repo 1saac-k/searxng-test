@@ -1,0 +1,25 @@
+services:
+  searxng:
+    image: searxng/searxng:2026.4.17-e8299a4c3
+    container_name: searxng
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+      - ./patches/sitecustomize.py:/patches/sitecustomize.py:ro
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/
+      - PYTHONPATH=/patches
+    restart: unless-stopped
+
+  mcp-searxng:
+    image: isokoliuk/mcp-searxng:latest
+    container_name: mcp-searxng
+    ports:
+      - "3000:3000"
+    environment:
+      - SEARXNG_URL=http://searxng:8080
+      - MCP_HTTP_PORT=3000
+    depends_on:
+      - searxng
+    restart: unless-stopped
